@@ -1,0 +1,88 @@
+Build a production-ready, full-stack car dealership web application.
+
+Core Requirements
+
+Authentication & Roles
+
+Implement secure authentication (JWT or session-based).
+
+Roles:
+
+admin
+
+client
+
+guest (unauthenticated users)
+
+Role-based route protection and middleware.
+
+Admin Panel
+
+Full CRUD for vehicles.
+
+Manage users.
+
+Manage featured vehicles, promotions, and homepage content.
+
+View inquiries or leads.
+
+Inventory fields: title, brand, model, year, price, mileage, transmission, fuel type, description, status (available/sold), image gallery.
+
+Client Dashboard
+
+View profile.
+
+Save favorite vehicles.
+
+Submit purchase or financing inquiries.
+
+View submitted inquiries.
+
+Guest
+
+Browse vehicles.
+
+Advanced filtering (price range, brand, year, transmission, fuel type).
+
+View vehicle details.
+
+Register/Login.
+
+Contact form.
+
+Frontend
+
+Modern, responsive UI (mobile-first).
+
+Clean, professional, conversion-focused design.
+
+Vehicle cards with gallery, specs, CTA buttons.
+
+SEO-friendly structure.
+
+Proper loading states and error handling.
+
+Backend
+
+RESTful API.
+
+Proper validation and error handling.
+
+Secure routes by role.
+
+Scalable folder structure.
+
+Database
+
+Vehicles, Users, Roles, Inquiries, Favorites.
+Proper relational structure.
+
+Constraints
+
+You have full creative freedom to add or modify files, structure, and features.
+
+Do NOT change the company name.
+
+The final product must look professional, realistic, and commercially sellable.
+
+Code should follow clean architecture and best practices.
