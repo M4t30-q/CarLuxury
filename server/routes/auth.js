@@ -65,4 +65,17 @@ router.get('/me', authenticate, async (req, res) => {
     }
 });
 
+// Guest Login (issues a guest token for demo purposes)
+router.post('/guest', async (req, res) => {
+    try {
+        const token = jwt.sign({ id: 0, email: 'guest@carluxury.com', role: 'guest', name: 'Invitado' }, JWT_SECRET, { expiresIn: '1d' });
+        res.json({
+            token,
+            user: { id: 0, name: 'Invitado', email: 'guest@carluxury.com', role: 'guest', phone: '' },
+        });
+    } catch (err) {
+        res.status(500).json({ error: 'Error al iniciar sesión como invitado' });
+    }
+});
+
 export default router;

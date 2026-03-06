@@ -46,4 +46,27 @@ router.delete('/:id', authenticate, requireRole('admin'), async (req, res) => {
     }
 });
 
+// Auth: update own profile
+router.patch('/me', authenticate, async (req, res) => {
+    try {
+        const user = await User.findByPk(req.user.id);
+        if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
+
+        const { name, phone, password } = req.body;
+        if (name) user.name = name;
+        if (phone !== undefined) user.phone = phone;
+        if (password) {
+            const { default: bcrypt } = await import('bcryptjs');
+            user.password = await bcrypt.hash(password, 10);
+        }
+
+        await user.save();
+        const updated = user.toJSON();
+        delete updated.password;
+        res.json(updated);
+    } catch (err) {
+        res.status(500).json({ error: 'Error al actualizar perfil' });
+    }
+});
+
 export default router;
